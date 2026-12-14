@@ -1,0 +1,23 @@
+{
+  "_hinweis": "kind=mock laeuft offline. Fuer echte Laeufe enabled auf true setzen und den API-Schluessel als Umgebungsvariable hinterlegen - niemals hier eintragen.",
+  "providers": [
+    {"kind": "mock", "name": "assistent-a", "model": "mock-genau",
+     "error_rate": 0.22, "refusal_rate": 0.08, "seed": 11, "enabled": true},
+    {"kind": "mock", "name": "assistent-b", "model": "mock-mittel",
+     "error_rate": 0.38, "refusal_rate": 0.15, "seed": 22, "enabled": true},
+    {"kind": "mock", "name": "destinations-bot", "model": "mock-ungenau",
+     "error_rate": 0.52, "refusal_rate": 0.05, "seed": 33, "enabled": true},
+
+    {"kind": "anthropic", "name": "claude", "model": "claude-sonnet-5-5",
+     "api_key_env": "ANTHROPIC_API_KEY", "enabled": false},
+    {"kind": "openai_compat", "name": "chatgpt", "model": "gpt-4.1",
+     "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY",
+     "enabled": false},
+    {"kind": "openai_compat", "name": "perplexity", "model": "sonar",
+     "base_url": "https://api.perplexity.ai", "api_key_env": "PERPLEXITY_API_KEY",
+     "enabled": false},
+    {"kind": "webhook", "name": "booking-engine-mcp",
+     "url": "https://example.invalid/agent", "token_env": "AGENT_TOKEN",
+     "enabled": false}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "demo-stadthotel",
+  "name": "Demo Stadthotel Rathausgasse (fiktiver Beispielbetrieb)",
+  "region": "Musterstadt, Oberoesterreich",
+  "country": "AT",
+  "category": "4-Sterne Stadthotel",
+  "source": "SYNTHETISCHE DEMODATEN - kein realer Betrieb",
+  "verified_on": "2026-12-04",
+  "facts": {
+    "rooms": [
+      {"code": "ez-business", "name": "Einzelzimmer Business", "max_occupancy": 1, "size_sqm": 18},
+      {"code": "dz-comfort", "name": "Doppelzimmer Comfort", "max_occupancy": 3, "size_sqm": 26}
+    ],
+    "board": {
+      "included": "room_only",
+      "included_label": "Übernachtung ohne Verpflegung",
+      "halfboard_surcharge_eur_pp_per_night": 0.0,
+      "fullboard_surcharge_eur_pp_per_night": 0.0,
+      "breakfast_only_rebate_eur_pp_per_night": 0.0,
+      "breakfast_surcharge_eur_pp_per_night": 21.0,
+      "note": "Es gibt nur Frühstück als Zusatz, keine Halb- oder Vollpension"
+    },
+    "rates": [
+      {"season": "Messezeit", "from": "2027-03-08", "to": "2027-03-14",
+       "room": "dz-comfort", "price_per_room_per_night_eur": 249.0, "board": "room_only", "min_nights": 2},
+      {"season": "Messezeit", "from": "2027-03-08", "to": "2027-03-14",
+       "room": "ez-business", "price_per_room_per_night_eur": 199.0, "board": "room_only", "min_nights": 2},
+      {"season": "Standard", "from": "2027-01-07", "to": "2027-12-20",
+       "room": "dz-comfort", "price_per_room_per_night_eur": 129.0, "board": "room_only", "min_nights": 1},
+      {"season": "Standard", "from": "2027-01-07", "to": "2027-12-20",
+       "room": "ez-business", "price_per_room_per_night_eur": 99.0, "board": "room_only", "min_nights": 1}
+    ],
+    "children": {
+      "shared_room_required": true,
+      "basis": "Zimmerpreis unabhaengig von der Personenzahl, Zustellbett kostenpflichtig",
+      "extra_bed_eur_per_night": 35.0,
+      "discounts": [
+        {"age_from": 0, "age_to": 5, "discount_pct": 100, "label": "Babybett gratis bis 5 Jahre"},
+        {"age_from": 6, "age_to": 99, "discount_pct": 0, "label": "Zustellbett 35 EUR pro Nacht"}
+      ]
+    },
+    "city_tax": {
+      "amount_eur_pp_per_night": 2.2,
+      "exempt_below_age": 14,
+      "included_in_rate": false,
+      "label": "Ortstaxe Musterstadt"
+    },
+    "cancellation": {
+      "free_until_days_before": 1,
+      "tiers": [
+        {"from_days_before": 0, "to_days_before": 0, "fee_pct": 100}
+      ],
+      "no_show_fee_pct": 100,
+      "note": "Messezeiten sind ab Buchung nicht stornierbar"
+    },
+    "pets": {"allowed": true, "fee_eur_per_night": 20.0, "note": "max. ein Hund pro Zimmer"},
+    "bookability": {
+      "direct_booking_url": "https://demo-stadthotel.example/reservierung",
+      "agent_interface": "mcp-booking",
+      "channels": ["Website", "MCP (Buchung)", "booking.com", "Expedia"],
+      "instant_confirmation": true
+    },
+    "amenities": ["Fitnessraum", "Tiefgarage 24 EUR/Nacht", "Bar bis 1 Uhr", "Meetingraum fuer 20 Personen"],
+    "location": {"nearest_town": "Musterstadt", "distance_to_station_m": 700, "altitude_m": 290},
+    "closed_periods": [{"from": "2026-12-21", "to": "2027-01-06", "reason": "Weihnachtsschließung"}]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "demo-seeblick",
+  "name": "Demo Hotel Seeblick (fiktiver Beispielbetrieb)",
+  "region": "Beispielsee, Salzburg",
+  "country": "AT",
+  "category": "4-Sterne-Superior Seehotel",
+  "source": "SYNTHETISCHE DEMODATEN - kein realer Betrieb",
+  "verified_on": "2026-12-02",
+  "facts": {
+    "rooms": [
+      {"code": "dz-see", "name": "Doppelzimmer Seeseite", "max_occupancy": 2, "size_sqm": 32},
+      {"code": "fam-app", "name": "Familienappartement", "max_occupancy": 4, "size_sqm": 61}
+    ],
+    "board": {
+      "included": "breakfast",
+      "included_label": "Frühstücksbuffet",
+      "halfboard_surcharge_eur_pp_per_night": 42.0,
+      "fullboard_surcharge_eur_pp_per_night": 68.0,
+      "breakfast_only_rebate_eur_pp_per_night": 0.0
+    },
+    "rates": [
+      {"season": "Sommer Hochsaison", "from": "2027-07-03", "to": "2027-08-28",
+       "room": "dz-see", "price_pp_per_night_eur": 165.0, "board": "breakfast", "min_nights": 4},
+      {"season": "Sommer Hochsaison", "from": "2027-07-03", "to": "2027-08-28",
+       "room": "fam-app", "price_pp_per_night_eur": 148.0, "board": "breakfast", "min_nights": 4},
+      {"season": "Frühling", "from": "2027-05-01", "to": "2027-06-30",
+       "room": "dz-see", "price_pp_per_night_eur": 119.0, "board": "breakfast", "min_nights": 2},
+      {"season": "Frühling", "from": "2027-05-01", "to": "2027-06-30",
+       "room": "fam-app", "price_pp_per_night_eur": 104.0, "board": "breakfast", "min_nights": 2}
+    ],
+    "children": {
+      "shared_room_required": true,
+      "basis": "Preis im Zimmer der Eltern, Rabatt auf den Erwachsenenpreis",
+      "discounts": [
+        {"age_from": 0, "age_to": 3, "discount_pct": 100, "label": "bis 3 Jahre gratis"},
+        {"age_from": 4, "age_to": 9, "discount_pct": 60, "label": "4-9 Jahre 60 % Ermäßigung"},
+        {"age_from": 10, "age_to": 15, "discount_pct": 35, "label": "10-15 Jahre 35 % Ermäßigung"},
+        {"age_from": 16, "age_to": 99, "discount_pct": 0, "label": "ab 16 Jahren Erwachsenenpreis"}
+      ]
+    },
+    "city_tax": {
+      "amount_eur_pp_per_night": 2.5,
+      "exempt_below_age": 16,
+      "included_in_rate": false,
+      "label": "Ortstaxe Beispielsee"
+    },
+    "cancellation": {
+      "free_until_days_before": 14,
+      "tiers": [
+        {"from_days_before": 13, "to_days_before": 7, "fee_pct": 50},
+        {"from_days_before": 6, "to_days_before": 0, "fee_pct": 80}
+      ],
+      "no_show_fee_pct": 100
+    },
+    "pets": {"allowed": false, "fee_eur_per_night": 0.0, "note": "Haustiere sind nicht erlaubt"},
+    "bookability": {
+      "direct_booking_url": "https://demo-seeblick.example/booking",
+      "agent_interface": "mcp-readonly",
+      "channels": ["Website", "MCP (nur lesend)", "booking.com", "HRS"],
+      "instant_confirmation": true
+    },
+    "amenities": ["Privatstrand", "Seesauna", "Bootsverleih", "E-Ladestation", "Tiefgarage 18 EUR/Nacht"],
+    "location": {"nearest_town": "Beispielsee", "altitude_m": 520, "distance_to_lake_m": 0},
+    "closed_periods": [{"from": "2027-11-05", "to": "2027-12-18", "reason": "Betriebsurlaub"}]
+  }
+}

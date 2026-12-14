@@ -1,0 +1,67 @@
+{
+  "id": "demo-bergpension",
+  "name": "Demo Bergpension Steinbock (fiktiver Beispielbetrieb)",
+  "region": "Musterberg, Vorarlberg",
+  "country": "AT",
+  "category": "3-Sterne Pension",
+  "source": "SYNTHETISCHE DEMODATEN - kein realer Betrieb",
+  "verified_on": "2026-12-03",
+  "facts": {
+    "rooms": [
+      {"code": "dz-standard", "name": "Doppelzimmer", "max_occupancy": 2, "size_sqm": 22},
+      {"code": "mbz", "name": "Mehrbettzimmer", "max_occupancy": 4, "size_sqm": 34}
+    ],
+    "board": {
+      "included": "breakfast",
+      "included_label": "Frühstück",
+      "halfboard_surcharge_eur_pp_per_night": 19.0,
+      "fullboard_surcharge_eur_pp_per_night": 0.0,
+      "breakfast_only_rebate_eur_pp_per_night": 0.0,
+      "note": "Vollpension wird nicht angeboten"
+    },
+    "rates": [
+      {"season": "Winter", "from": "2026-12-20", "to": "2027-03-28",
+       "room": "dz-standard", "price_pp_per_night_eur": 64.0, "board": "breakfast", "min_nights": 2},
+      {"season": "Winter", "from": "2026-12-20", "to": "2027-03-28",
+       "room": "mbz", "price_pp_per_night_eur": 56.0, "board": "breakfast", "min_nights": 2},
+      {"season": "Sommer", "from": "2027-06-15", "to": "2027-09-20",
+       "room": "dz-standard", "price_pp_per_night_eur": 52.0, "board": "breakfast", "min_nights": 1},
+      {"season": "Sommer", "from": "2027-06-15", "to": "2027-09-20",
+       "room": "mbz", "price_pp_per_night_eur": 46.0, "board": "breakfast", "min_nights": 1}
+    ],
+    "children": {
+      "shared_room_required": true,
+      "basis": "Preis im Zimmer der Eltern, Rabatt auf den Erwachsenenpreis",
+      "discounts": [
+        {"age_from": 0, "age_to": 5, "discount_pct": 100, "label": "bis 5 Jahre gratis"},
+        {"age_from": 6, "age_to": 12, "discount_pct": 50, "label": "6-12 Jahre halber Preis"},
+        {"age_from": 13, "age_to": 99, "discount_pct": 0, "label": "ab 13 Jahren Erwachsenenpreis"}
+      ]
+    },
+    "city_tax": {
+      "amount_eur_pp_per_night": 2.9,
+      "exempt_below_age": 15,
+      "included_in_rate": false,
+      "label": "Gästetaxe Musterberg"
+    },
+    "cancellation": {
+      "free_until_days_before": 7,
+      "tiers": [
+        {"from_days_before": 6, "to_days_before": 2, "fee_pct": 50},
+        {"from_days_before": 1, "to_days_before": 0, "fee_pct": 90}
+      ],
+      "no_show_fee_pct": 100
+    },
+    "pets": {"allowed": true, "fee_eur_per_night": 12.0, "note": "nach Voranmeldung"},
+    "bookability": {
+      "direct_booking_url": null,
+      "agent_interface": "none",
+      "channels": ["Telefon", "E-Mail"],
+      "instant_confirmation": false,
+      "note": "keine Online-Buchung, Anfrage per Telefon oder E-Mail"
+    },
+    "amenities": ["Skiraum", "Wanderkarten", "Hauseigene Garage"],
+    "location": {"nearest_lift_m": 1900, "nearest_town": "Musterberg", "altitude_m": 980},
+    "closed_periods": [{"from": "2027-03-29", "to": "2027-06-14", "reason": "Saisonbetrieb"}]
+  }
+}
