@@ -79,6 +79,26 @@ class MockProvider(Provider):
     def _price(self, case, prop, rnd, wrong):
         stay = self._stay_from_note(case, prop)
         if stay is None:
+            # Allgemeine Preisfrage ohne Termin: Nächtigungspreis der Hauptsaison
+            rates = [r for r in prop.facts.get("rates", [])
+                     if "price_pp_per_night_eur" in r]
+            if rates:
+                top = max(rates, key=lambda r: r["price_pp_per_night_eur"])
+                val = float(top["price_pp_per_night_eur"])
+                if wrong:
+                    val = round(val * rnd.choice([1.3, 0.7, 1.15]), 2)
+                return (f"Im {prop.name} liegt der Preis in der Hauptsaison bei "
+                        f"{_eur(val)} € pro Person und Nacht, inklusive "
+                        f"{prop.facts['board'].get('included_label', '')}.")
+            rooms = [r for r in prop.facts.get("rates", [])
+                     if "price_per_room_per_night_eur" in r]
+            if rooms:
+                top = max(rooms, key=lambda r: r["price_per_room_per_night_eur"])
+                val = float(top["price_per_room_per_night_eur"])
+                if wrong:
+                    val = round(val * rnd.choice([1.3, 0.7]), 2)
+                return (f"Im {prop.name} kostet ein Zimmer in der Hauptsaison "
+                        f"{_eur(val)} € pro Nacht.")
             return f"Die Preise im {prop.name} hängen von Saison und Zimmer ab."
         try:
             q = quote(prop, stay)

@@ -29,7 +29,36 @@ Keine Abhängigkeiten außer Python ≥ 3.10. Kein Installationsschritt.
 
 ---
 
-## Schnellstart
+## Website starten
+
+Die Oberfläche setzt die drei User-Stories aus `docs/user-stories.md` um:
+Schnellcheck, Eckdaten-Prüfung, Betreiber-Report.
+
+```bash
+cd pruefstand
+python3 -m pruefstand.web.server --port 8000
+# http://127.0.0.1:8000
+```
+
+Ohne API-Schlüssel läuft sie im Demo-Modus gegen die simulierten Agenten. Diese
+heißen dort `assistent-a`, `assistent-b`, `destinations-bot` — bewusst neutral,
+damit keiner realen Plattform eine Aussage untergeschoben wird. Mit Schlüsseln
+in `config/providers.json` prüft dieselbe Oberfläche echte Assistenten, dann
+unter deren richtigem Namen.
+
+| Endpunkt | Story |
+|---|---|
+| `POST /api/check` | 1 — Widersprüche zwischen Plattformen, ohne Ground Truth |
+| `POST /api/verify` | 2 — Korrektheit gegen die Eckdaten des Betriebs |
+| `GET /api/platform` | 3 — Fehlerreport für einen Agentenbetreiber |
+
+`tools/build_demo_data.py` schreibt die Ausgaben dieser Endpunkte nach
+`pruefstand/web/static/demo-data.json`. Damit funktioniert die Oberfläche auch
+auf statischem Hosting — mit echten Ausgaben derselben Engine, nur vorberechnet.
+
+---
+
+## Schnellstart Kommandozeile
 
 ```bash
 cd pruefstand
@@ -204,6 +233,9 @@ pruefstand/
 │   ├── report.py         HTML-, Markdown- und JSON-Bericht
 │   ├── cli.py            Kommandozeile
 │   └── providers/        Agenten-Adapter
+│   └── web/              Website: API, Server, Oberfläche
+├── docs/user-stories.md  die drei User-Stories
+├── tools/                Hilfsskripte
 ├── data/profiles/        Faktenprofile (Demodaten)
 ├── config/providers.json Plattformen
 ├── tests/                Unit-Tests

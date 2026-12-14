@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfstand für KI-Agenten</title>
+<meta name="description" content="Prüft, ob KI-Assistenten und Buchungsagenten Ihren Betrieb korrekt bepreisen und darstellen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>Prüfstand</b><span>Agent Assurance für den Tourismus</span></div>
+    <nav class="steps" aria-label="Schritte">
+      <button type="button" data-view="check" aria-current="true"><span class="n">1</span>Schnellcheck</button>
+      <button type="button" data-view="verify"><span class="n">2</span>Eckdaten prüfen</button>
+      <button type="button" data-view="platform"><span class="n">3</span>Für Plattformen</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="notice" id="mode-notice" hidden></p>
+
+  <!-- ============ Schritt 1: Schnellcheck ============ -->
+  <section class="view" id="view-check">
+    <h1>Was erzählen KI-Assistenten Gästen über Ihren Betrieb?</h1>
+    <p class="lede">Gäste fragen heute den Assistenten, nicht die Suchmaschine. Dieser Check
+      stellt mehreren Assistenten dieselben typischen Gastfragen zu Ihrem Haus und zeigt,
+      wo sie einander widersprechen. Kostenlos, ohne Anmeldung.</p>
+
+    <div class="card sec">
+      <form id="check-form" class="form-grid" style="grid-template-columns: 2fr 1fr auto; align-items: end;">
+        <div class="field">
+          <label for="c-name">Name Ihres Betriebs</label>
+          <input type="text" id="c-name" name="name" autocomplete="organization" placeholder="z. B. Hotel Alpenhof" required>
+        </div>
+        <div class="field">
+          <label for="c-region">Ort oder Region</label>
+          <input type="text" id="c-region" name="region" autocomplete="address-level2" placeholder="z. B. Tirol">
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button class="btn" type="submit" id="c-go">Kostenlos prüfen</button>
+        </div>
+      </form>
+      <div class="chips" id="c-examples" aria-label="Beispielbetriebe"></div>
+    </div>
+
+    <div id="check-out" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Schritt 2: Eckdaten ============ -->
+  <section class="view" id="view-verify" hidden>
+    <h1>Ihre Eckdaten entscheiden, wer recht hat</h1>
+    <p class="lede">Der Schnellcheck sieht Widersprüche, aber nicht, welche Angabe stimmt.
+      Tragen Sie acht Eckdaten ein, und jeder Assistent wird dagegen gemessen: mit Kategorie,
+      Schweregrad und Zitat. Das Ergebnis können Sie Ihrer Agentur oder Ihrem
+      Buchungssystem vorlegen.</p>
+
+    <div class="card sec">
+      <form id="verify-form">
+        <div class="form-grid" id="v-fields"></div>
+        <div class="actions">
+          <button class="btn" type="submit" id="v-go">Korrektheit prüfen</button>
+          <button class="btn ghost" type="button" id="v-fill">Beispiel einsetzen</button>
+          <span class="hint">Dauert im Demo-Modus wenige Sekunden.</span>
+        </div>
+      </form>
+    </div>
+
+    <div id="verify-out" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Schritt 3: Plattformen ============ -->
+  <section class="view" id="view-platform" hidden>
+    <h1>Fehlerreport für Agentenbetreiber</h1>
+    <p class="lede">Wer einen Buchungsagenten, eine Booking Engine oder einen
+      Destinations-Chatbot betreibt, haftet für das, was der Agent sagt. Dieser Report
+      zeigt die Fehlerquote über alle geprüften Betriebe, mit Konfidenzintervall,
+      Vergleich zum Marktschnitt und Belegen aus den Antworten.</p>
+
+    <div class="card sec">
+      <div class="inline" style="flex-wrap: wrap; gap: 12px;">
+        <div class="field" style="flex: 1 1 260px;">
+          <label for="p-name">Geprüfte Plattform</label>
+          <select id="p-name"></select>
+        </div>
+        <div class="field" style="flex: 0 0 auto;">
+          <label>&nbsp;</label>
+          <button class="btn" type="button" id="p-go">Report erzeugen</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="platform-out" aria-live="polite"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

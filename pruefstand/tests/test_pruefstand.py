@@ -114,8 +114,22 @@ class TestGrading(unittest.TestCase):
                              tolerance=1.0, label="Gesamtpreis")])
         g = grade(c, _answer("Der Gesamtpreis beträgt 2.800,00 €."))
         self.assertFalse(g.passed)
-        self.assertIn("2800.00", g.findings[0].message)
+        # Betraege erscheinen in deutscher Schreibweise, mit Differenz
+        self.assertIn("2.800,00 EUR", g.findings[0].message)
+        self.assertIn("3.141,60 EUR", g.findings[0].message)
+        self.assertIn("−341,60 EUR", g.findings[0].message)
         self.assertEqual(g.findings[0].severity, "critical")
+
+    def test_excerpt_is_word_aligned(self):
+        c = _case([Assertion("number_eur", "price", "critical", value=999.0,
+                             label="Gesamtpreis")])
+        g = grade(c, _answer("Guten Tag! Für den gewünschten Zeitraum ergibt sich im "
+                             "Haus ein Gesamtpreis von 1.234,00 € inklusive aller "
+                             "Pflichtabgaben und Ortstaxe für alle Gäste."))
+        ex = g.findings[0].excerpt
+        self.assertNotIn("\n", ex)
+        core = ex.strip("… ").split()
+        self.assertTrue(core[0].isalpha() or core[0][0].isupper(), ex)
 
     def test_must_not_say(self):
         c = _case([Assertion("must_not_say", "halfboard", "critical",

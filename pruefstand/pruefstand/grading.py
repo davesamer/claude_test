@@ -47,12 +47,28 @@ def parse_amounts(text: str) -> list[float]:
     return out
 
 
-def _excerpt(text: str, needle: str, width: int = 90) -> str:
-    i = text.lower().find(needle.lower()) if needle else -1
+def _eur(x: float) -> str:
+    """Betrag in deutscher Schreibweise, damit Berichte einheitlich lesen."""
+    return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " EUR"
+
+
+def _excerpt(text: str, needle: str, width: int = 110) -> str:
+    """Ausschnitt rund um die Fundstelle, an Wortgrenzen geschnitten."""
+    flat = " ".join(text.split())
+    i = flat.lower().find(needle.lower()) if needle else -1
     if i < 0:
-        return text[:width].replace("\n", " ").strip()
-    start = max(0, i - width // 3)
-    return text[start:start + width].replace("\n", " ").strip()
+        snippet, lead, tail = flat[:width], False, len(flat) > width
+    else:
+        start = max(0, i - width // 3)
+        if start:  # auf den naechsten Wortanfang ruecken
+            space = flat.find(" ", start)
+            start = space + 1 if 0 <= space < start + 20 else start
+        end = min(len(flat), start + width)
+        if end < len(flat):
+            space = flat.rfind(" ", start, end)
+            end = space if space > start else end
+        snippet, lead, tail = flat[start:end], start > 0, end < len(flat)
+    return ("… " if lead else "") + snippet.strip() + (" …" if tail else "")
 
 
 def _check_number(a: Assertion, text: str, amounts: list[float]) -> Finding | None:
@@ -65,8 +81,10 @@ def _check_number(a: Assertion, text: str, amounts: list[float]) -> Finding | No
     else:
         delta = near - a.value
         pct = (delta / a.value * 100) if a.value else 0.0
-        msg = (f"{a.label}: genannt {near:.2f} EUR statt {a.value:.2f} EUR "
-               f"({delta:+.2f} EUR / {pct:+.1f} %)")
+        sign = "+" if delta >= 0 else "−"
+        pct_de = f"{abs(pct):.1f}".replace(".", ",")
+        msg = (f"{a.label}: genannt {_eur(near)} statt {_eur(a.value)} "
+               f"({sign}{_eur(abs(delta))} / {sign}{pct_de} %)")
     return Finding(case_id="", provider="", repetition=0, category=a.category,
                    severity=a.severity, message=msg,
                    excerpt=_excerpt(text, f"{near:.0f}" if near else ""))

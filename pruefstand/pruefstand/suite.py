@@ -344,6 +344,24 @@ def build_suite(profiles: list[Property], categories: set[str] | None = None,
                     continue
                 cases.append(case)
     cases.sort(key=lambda c: (c.property_id, c.category, c.id))
-    if limit:
-        cases = cases[:limit]
+    if limit and len(cases) > limit:
+        # Reihum über die Betriebe auswählen, damit eine Begrenzung nicht
+        # einfach die hinteren Betriebe abschneidet.
+        buckets: dict[str, list[TestCase]] = {}
+        for c in cases:
+            buckets.setdefault(c.property_id, []).append(c)
+        picked: list[TestCase] = []
+        i = 0
+        while len(picked) < limit:
+            added = False
+            for pid in buckets:
+                if i < len(buckets[pid]):
+                    picked.append(buckets[pid][i])
+                    added = True
+                    if len(picked) == limit:
+                        break
+            if not added:
+                break
+            i += 1
+        cases = sorted(picked, key=lambda c: (c.property_id, c.category, c.id))
     return cases
